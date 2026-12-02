@@ -1,8 +1,8 @@
-# Inventory Manager — P05 / V0.1
+# Inventory Manager — P05 / V0.2
 
 Inventory management portfolio project: Node.js 22, Express, TypeScript, Prisma ORM and PostgreSQL.
 
-**Status:** F02 foundation under development; no published demo yet. Dependencies, build and migration have not been validated. See [architecture](docs/architecture-v0.1.md) and [roadmap issue](https://github.com/josuegarcia1/developer-portfolio/issues/1).
+**Status:** F02/F03 source code candidate. No published demo. Dependencies, build, migration and tests pending runtime validation. See [architecture](docs/architecture-v0.1.md), [REST API](docs/api-v0.1.md) and [roadmap issue](https://github.com/josuegarcia1/developer-portfolio/issues/1).
 
 ## Local development (PowerShell)
 Requires Node.js 22.12+ within 22.x and Docker Compose.
@@ -18,13 +18,15 @@ npm run build
 npm run dev
 ```
 
-After generating and committing package-lock.json, use npm ci instead of npm install. Use disposable local data for migration testing. Never commit .env. Docker publishes PostgreSQL only on loopback. Stop containers with docker compose down (data remains in the named volume).
+After generating and committing package-lock.json, use npm ci instead of npm install. Never commit .env. PostgreSQL is published only on loopback. Stop containers with docker compose down (named volume retained).
 
-## Implemented routes
-- GET /api/health — HTTP liveness.
-- GET /api/ready — database connection check (503 if unavailable).
+## API
+Health and readiness, dashboard, categories, products, movement history and transactional stock changes. See API contract for request bodies and errors. Public demo is read-only by default; enable local writes with a random server-side INVENTORY_WRITE_TOKEN >=32 non-whitespace characters and Authorization: Bearer token. Never include it in public frontend code.
 
-Products, categories, movements, dashboard, seed data and UI are planned, not yet implemented. Production will default to read-only access.
+## Tests
+`npm test` builds and runs input-validation unit tests. For integration tests, create a separate disposable local database named inventory_test, apply the migration to it, then set INVENTORY_TEST_DATABASE_URL to its connection URL and run `npm run test:integration`. Without that variable the integration case is skipped, not passed. Tests create and remove only their generated records. Do not use production credentials.
+
+F04 frontend and reproducible demo data are pending. No infrastructure provisioned.
 
 ## License
 MIT.
