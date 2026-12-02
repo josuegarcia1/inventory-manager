@@ -39,7 +39,7 @@ npm run db:seed
 Remove-Item Env:INVENTORY_SEED_DEMO
 ```
 
-The seed refuses nonempty tables; it never resets or deletes data. Keep the write token unset in the public demo. Run `npm run test:fixture` to check the fixture without Prisma or PostgreSQL. Actual seed and full integration remain unverified. No infrastructure provisioned.
+The seed refuses nonempty tables; it never resets or deletes data. Keep the write token unset in the public demo. Run `npm run test:fixture` to check the fixture without Prisma or PostgreSQL. Two isolated fixture tests passed and JavaScript syntax checked. Actual seed, browser behavior and full integration remain unverified; see [F04 validation evidence](docs/validation-v0.3.md). No infrastructure provisioned.
 
 ## License
 MIT.
