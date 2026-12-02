@@ -1,0 +1,49 @@
+name: Inventory integration
+on:
+  push:
+    branches: [feat/p05-v0.1]
+    paths:
+      - 'src/**'
+      - 'prisma/**'
+      - 'test/**'
+      - 'package*.json'
+      - '.github/workflows/integration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: inventory_test
+          POSTGRES_PASSWORD: inventory_test_ephemeral_only
+          POSTGRES_DB: inventory_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U inventory_test -d inventory_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://inventory_test:inventory_test_ephemeral_only@127.0.0.1:5432/inventory_test
+      INVENTORY_TEST_DATABASE_URL: postgresql://inventory_test:inventory_test_ephemeral_only@127.0.0.1:5432/inventory_test
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install
+        run: if test -f package-lock.json; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+      - run: npm run db:validate
+      - run: npm run db:deploy
+      - run: npm run build
+      - name: Unit and integration tests
+        run: node --test test/validation.test.cjs test/demo-fixture.test.cjs test/inventory.integration.test.cjs
+      - run: node --check public/app.js
