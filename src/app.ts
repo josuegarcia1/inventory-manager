@@ -22,7 +22,28 @@ export function createApp(token = process.env.INVENTORY_WRITE_TOKEN) {
     try {
       await prisma.$queryRaw`SELECT 1`;
       res.json({ status: "ready", database: "connected" });
-    } catch {
+    } catch (err: unknown) {
+      // Never log exception messages, connection URLs, or credential values.
+      const code = err instanceof Prisma.PrismaClientInitializationError
+        ? err.errorCode
+        : err instanceof Prisma.PrismaClientKnownRequestError ? err.code : undefined;
+      let configuration = "missing";
+      if (process.env.DATABASE_URL) {
+        try {
+          const u = new URL(process.env.DATABASE_URL);
+          configuration = JSON.stringify({
+            postgresProtocol: ["postgres:", "postgresql:"].includes(u.protocol),
+            poolerHost: u.hostname.endsWith(".pooler.supabase.com"),
+            transactionPort: u.port === "6543",
+            expectedReader: u.username.startsWith("inventory_demo_reader."),
+            passwordPresent: u.password.length > 0,
+            expectedDatabase: u.pathname === "/postgres",
+            pgbouncer: u.searchParams.get("pgbouncer") === "true",
+            tls: u.searchParams.get("sslmode") === "require"
+          });
+        } catch { configuration = "invalid_url"; }
+      }
+      console.error("Inventory readiness diagnostic", code && /^P[0-9]{4}$/.test(code) ? code : "UNKNOWN", configuration);
       res.status(503).json({ status: "unavailable", database: "unavailable" });
     }
   });
