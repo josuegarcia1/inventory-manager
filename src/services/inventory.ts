@@ -63,7 +63,7 @@ export async function updateProduct(id: string, input: ProductPatch) {
       throw conflict("PRODUCT_HAS_STOCK", "Withdraw remaining stock before deactivation");
     }
     return tx.product.findUniqueOrThrow({ where: { id }, include: categoryInclude });
-  });
+  }, { isolationLevel: Prisma.TransactionIsolationLevel.ReadCommitted });
 }
 
 export async function listMovements(page: Page, filters: { productId?: string; type?: "IN" | "OUT" }) {
@@ -96,7 +96,7 @@ export async function registerMovement(input: MovementInput) {
     const movement = await tx.stockMovement.create({ data: input, include: movementInclude });
     const product = await tx.product.findUniqueOrThrow({ where: { id: productId }, include: categoryInclude });
     return { movement, product };
-  });
+  }, { isolationLevel: Prisma.TransactionIsolationLevel.ReadCommitted });
 }
 
 export async function dashboard() {
