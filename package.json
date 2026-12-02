@@ -1,6 +1,6 @@
 {
   "name": "inventory-manager",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Inventory management REST API",
   "engines": {
@@ -16,7 +16,9 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "test": "npm run build && node --test test/validation.test.cjs",
-    "test:integration": "npm run build && node --test test/inventory.integration.test.cjs"
+    "test:integration": "npm run build && node --test test/inventory.integration.test.cjs",
+    "db:seed": "node scripts/seed-demo.cjs",
+    "test:fixture": "node --test test/demo-fixture.test.cjs"
   },
   "dependencies": {
     "@prisma/client": "6.19.3",

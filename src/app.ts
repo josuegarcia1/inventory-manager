@@ -1,3 +1,4 @@
+import path from "node:path";
 import express, { type ErrorRequestHandler } from "express";
 import { Prisma } from "@prisma/client";
 import { prisma } from "./database/prisma";
@@ -7,6 +8,12 @@ import { inventoryRouter } from "./routes/inventory";
 export function createApp(token = process.env.INVENTORY_WRITE_TOKEN) {
   const app = express();
   app.disable("x-powered-by");
+  app.use((_req, res, next) => {
+    res.set("X-Content-Type-Options", "nosniff");
+    res.set("Referrer-Policy", "no-referrer");
+    res.set("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
+    next();
+  });
   app.use(express.json({ limit: "32kb" }));
   app.get("/api/health", (_req, res) => {
     res.json({ status: "ok", service: "inventory-manager" });
@@ -19,7 +26,8 @@ export function createApp(token = process.env.INVENTORY_WRITE_TOKEN) {
       res.status(503).json({ status: "unavailable", database: "unavailable" });
     }
   });
-  app.use("/api", inventoryRouter(token));
+  app.use("/api", (_req, res, next) => { res.set("Cache-Control", "no-store"); next(); }, inventoryRouter(token));
+  app.use(express.static(path.join(__dirname, "../public"), { dotfiles: "deny", maxAge: 0 }));
   app.use((_req, res) => {
     res.status(404).json({ error: { code: "NOT_FOUND", message: "Route not found" } });
   });

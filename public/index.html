@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gestión de inventario con API REST y PostgreSQL.">
+  <title>Inventory Manager | Portafolio</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Saltar al contenido</a>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><span class="mark" aria-hidden="true">IM</span><div><strong>Inventory</strong><span>Manager</span></div></div>
+      <div class="nav-label">ESPACIO DE TRABAJO</div>
+      <nav aria-label="Navegación principal">
+        <a href="#dashboard" data-view="dashboard">Resumen</a>
+        <a href="#products" data-view="products">Productos</a>
+        <a href="#movements" data-view="movements">Movimientos</a>
+        <a href="#categories" data-view="categories">Categorías</a>
+      </nav>
+      <div class="sidebar-foot"><span class="dot"></span> Demo de solo lectura <small>Proyecto P05 · V0.3</small></div>
+    </aside>
+    <main id="content" tabindex="-1">
+      <header class="topbar"><div><p class="eyebrow">PORTAFOLIO / P05</p><h1 id="view-title" tabindex="-1">Resumen de inventario</h1></div><span class="tag">API REST · PostgreSQL</span></header>
+      <section class="notice" aria-label="Modo demostración"><strong>Entorno de demostración</strong><span>Consulta el inventario ficticio. Las escrituras están reservadas al entorno autorizado.</span></section>
+      <div id="status" role="status" aria-live="polite"></div>
+      <section id="panel" aria-labelledby="view-title" aria-busy="true"></section>
+      <footer>Inventory Manager · Node.js / Express / Prisma · <a href="https://github.com/josuegarcia1/inventory-manager">Código fuente</a></footer>
+    </main>
+  </div>
+  <noscript>Activa JavaScript para consultar el inventario.</noscript>
+</body>
+</html>
