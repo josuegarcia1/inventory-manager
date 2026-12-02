@@ -55,3 +55,6 @@ export function createApp(token = process.env.INVENTORY_WRITE_TOKEN) {
   app.use(handleError);
   return app;
 }
+
+// Vercel entry point: hosted demo is always read-only.
+export default createApp("");

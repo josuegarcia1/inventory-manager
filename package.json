@@ -1,15 +1,15 @@
 {
   "name": "inventory-manager",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "Inventory management REST API",
   "engines": {
     "node": ">=22.12.0 <23"
   },
   "scripts": {
-    "dev": "tsx watch src/server.ts",
+    "dev": "tsx watch src/local/server.ts",
     "build": "prisma generate && tsc -p tsconfig.json",
-    "start": "node dist/server.js",
+    "start": "node dist/local/server.js",
     "typecheck": "prisma generate && tsc --noEmit",
     "db:validate": "prisma validate",
     "db:generate": "prisma generate",
@@ -18,7 +18,8 @@
     "test": "npm run build && node --test test/validation.test.cjs",
     "test:integration": "npm run build && node --test test/inventory.integration.test.cjs",
     "db:seed": "node scripts/seed-demo.cjs",
-    "test:fixture": "node --test test/demo-fixture.test.cjs"
+    "test:fixture": "node --test test/demo-fixture.test.cjs",
+    "build:preview": "prisma generate && tsc -p tsconfig.json && node --test test/validation.test.cjs test/demo-fixture.test.cjs && node --check public/app.js"
   },
   "dependencies": {
     "@prisma/client": "6.19.3",

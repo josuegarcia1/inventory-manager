@@ -1,6 +1,6 @@
-import { config } from "./config/env";
-import { createApp } from "./app";
-import { prisma } from "./database/prisma";
+import { config } from "../config/env";
+import { createApp } from "../app";
+import { prisma } from "../database/prisma";
 
 const server = createApp().listen(config.port, () => {
   console.log(`Inventory Manager listening on port ${config.port}`);
