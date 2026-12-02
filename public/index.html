@@ -1,35 +1,4 @@
 <!doctype html>
-<html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Gestión de inventario con API REST y PostgreSQL.">
-  <title>Inventory Manager | Portafolio</title>
-  <link rel="stylesheet" href="/styles.css">
-  <script type="module" src="/app.js"></script>
-</head>
-<body>
-  <a class="skip" href="#content">Saltar al contenido</a>
-  <div class="layout">
-    <aside class="sidebar">
-      <div class="brand"><span class="mark" aria-hidden="true">IM</span><div><strong>Inventory</strong><span>Manager</span></div></div>
-      <div class="nav-label">ESPACIO DE TRABAJO</div>
-      <nav aria-label="Navegación principal">
-        <a href="#dashboard" data-view="dashboard">Resumen</a>
-        <a href="#products" data-view="products">Productos</a>
-        <a href="#movements" data-view="movements">Movimientos</a>
-        <a href="#categories" data-view="categories">Categorías</a>
-      </nav>
-      <div class="sidebar-foot"><span class="dot"></span> Demo de solo lectura <small>Proyecto P05 · V0.3</small></div>
-    </aside>
-    <main id="content" tabindex="-1">
-      <header class="topbar"><div><p class="eyebrow">PORTAFOLIO / P05</p><h1 id="view-title" tabindex="-1">Resumen de inventario</h1></div><span class="tag">API REST · PostgreSQL</span></header>
-      <section class="notice" aria-label="Modo demostración"><strong>Entorno de demostración</strong><span>Consulta el inventario ficticio. Las escrituras están reservadas al entorno autorizado.</span></section>
-      <div id="status" role="status" aria-live="polite"></div>
-      <section id="panel" aria-labelledby="view-title" aria-busy="true"></section>
-      <footer>Inventory Manager · Node.js / Express / Prisma · <a href="https://github.com/josuegarcia1/inventory-manager">Código fuente</a></footer>
-    </main>
-  </div>
-  <noscript>Activa JavaScript para consultar el inventario.</noscript>
-</body>
-</html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Inventory Manager: gestión y consulta de inventario."><title>Inventory Manager | D04</title><link rel="stylesheet" href="/styles.css"><script src="/app.js" type="module"></script></head>
+<body><a class="skip" href="#content">Saltar al contenido</a><div class="layout"><aside class="sidebar"><a class="brand" href="#dashboard" aria-label="Inventory Manager, inicio"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 43 14 43 34 24 44 5 34 5 14Z M5 14 24 24 43 14 M24 24V44 M14 9 33 19V28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><strong>Inventario</strong><small>Control de existencias</small></a><div class="nav-label">ESPACIO DE TRABAJO</div><nav aria-label="Navegación principal"><a href="#dashboard" data-view="dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3Z"/></svg>Resumen</a><a href="#products" data-view="products"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5v9l-9 5-9-5V8Z M3 8l9 5 9-5 M12 13v9 M7 5.8l9 5"/></svg>Productos</a><a href="#categories" data-view="categories"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Categorías</a><a href="#movements" data-view="movements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h17m-5-5 5 5-5 5M21 17H4m5-5-5 5 5 5"/></svg>Movimientos</a></nav><div class="sidebar-foot"><span class="dot"></span> Demo de solo lectura<small>Proyecto P05 · D04</small><a href="https://github.com/josuegarcia1/inventory-manager">Código fuente ↗</a></div></aside>
+<main id="content" tabindex="-1"><header class="topbar"><div><p class="eyebrow">INVENTORY MANAGER / ESPACIO DE TRABAJO</p><h1 id="view-title" tabindex="-1">Gestión de Inventario</h1><p id="view-description">Consulta tus productos, existencias y movimientos en un solo lugar.</p></div><span class="tag"><span class="dot"></span> Solo lectura</span></header><div id="status" role="status" aria-live="polite"></div><section id="panel" aria-labelledby="view-title" aria-busy="true"></section><footer>Inventario ficticio de taller · Node.js / Express / Prisma / PostgreSQL · <a href="https://github.com/josuegarcia1/inventory-manager">Repositorio</a></footer></main></div><noscript>Activa JavaScript para consultar el inventario.</noscript></body></html>
