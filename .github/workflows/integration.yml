@@ -4,6 +4,8 @@ on:
     branches: [feat/p05-v0.1]
     paths:
       - 'src/**'
+      - 'public/**'
+      - 'scripts/**'
       - 'prisma/**'
       - 'test/**'
       - 'package*.json'
@@ -14,7 +16,7 @@ permissions:
 jobs:
   integration:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     services:
       postgres:
         image: postgres:17
@@ -47,3 +49,23 @@ jobs:
       - name: Unit and integration tests
         run: node --test test/validation.test.cjs test/demo-fixture.test.cjs test/inventory.integration.test.cjs
       - run: node --check public/app.js
+      - name: Seed isolated visual test data
+        run: npm run db:seed
+        env:
+          INVENTORY_SEED_DEMO: YES_EMPTY_DEMO_DATABASE
+      - name: Install browser test tools
+        run: |
+          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Test D04 in Chromium
+        run: node test/ui-acceptance.cjs
+      - name: Save browser evidence and generated lockfile
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: p05-d04-evidence
+          path: |
+            artifacts/ui/
+            package-lock.json
+          if-no-files-found: warn
+          retention-days: 7
