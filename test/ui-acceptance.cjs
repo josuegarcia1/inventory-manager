@@ -25,8 +25,12 @@ async function main() {
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),"Page overflow at "+label);
       }
       async function screenshot(name) {await page.screenshot({path:"artifacts/ui/"+label+"-"+name+".png",fullPage:true,animations:"disabled"})}
-      async function nav(name) {await page.locator("nav a[data-view='"+name+"']").click();await ready()}
-      await page.goto(base);await ready();
+      async function viewReady(name) {
+        await page.waitForFunction(view=>document.querySelector("nav a[data-view='"+view+"']")?.getAttribute("aria-current")==="page"&&document.querySelector("#panel")?.getAttribute("aria-busy")==="false",name);
+        await ready();
+      }
+      async function nav(name) {await page.locator("nav a[data-view='"+name+"']").click();await viewReady(name)}
+      await page.goto(base);await viewReady("dashboard");
       assert.deepEqual(await page.locator(".metric strong").allTextContents(),["12","4","24","202"]);
       assert.equal(await page.locator(".alert-row").count(),4);
       assert.equal(await page.locator(".dashboard-grid tbody tr").count(),5);
@@ -50,7 +54,7 @@ async function main() {
       await nav("categories");
       assert.equal(await page.locator(".category-card").count(),4);
       await screenshot("categories");
-      await page.locator(".category-card").filter({has:page.getByRole("heading",{name:"Microcontroladores",exact:true})}).getByRole("link",{name:"Ver productos"}).click();await ready();
+      await page.locator(".category-card").filter({has:page.getByRole("heading",{name:"Microcontroladores",exact:true})}).getByRole("link",{name:"Ver productos"}).click();await viewReady("products");
       assert.equal(await page.locator("tbody tr").count(),3);
       await nav("movements");assert.equal(await page.locator("tbody tr").count(),10);
       await screenshot("movements");
